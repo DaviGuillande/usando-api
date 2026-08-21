@@ -1,8 +1,11 @@
-
+/* ===========================================================
+   base — console de laboratório: monoespaçada, cantos retos,
+   sem gradiente decorativo.
+   =========================================================== */
 :root {
   --oxide: #15150f;
   --oxide-2: #1c1c14;
-  --hair: #000000;
+  --hair: #38382a;
 
   --phosphor: #8fef6b;
   --rust: #d97a2f;
@@ -13,6 +16,7 @@
   --sans: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
 }
 
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 
 * {
   box-sizing: border-box;
@@ -25,7 +29,7 @@ body {
   font-family: var(--sans);
 }
 
-
+/* header */
 .header {
   padding: 14px 5vw;
   border-bottom: 1px solid var(--hair);
@@ -43,7 +47,60 @@ body {
   color: var(--phosphor);
 }
 
+/* busca — prompt de terminal em linha única */
+#busca {
+  display: flex;
+  max-width: 420px;
+  margin: 32px 5vw 0;
+  border: 1px solid var(--hair);
+  background: var(--oxide-2);
+}
 
+#busca::before {
+ 
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--phosphor);
+  border-right: 1px solid var(--hair);
+}
+
+#busca input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  padding: 11px 12px;
+  outline: none;
+}
+
+#busca input::placeholder {
+  color: var(--paper-dim);
+}
+
+#busca button {
+  border: none;
+  border-left: 1px solid var(--hair);
+  padding: 0 20px;
+  background: transparent;
+  color: var(--phosphor);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#busca button:hover {
+  background: var(--phosphor);
+  color: var(--oxide);
+}
+
+/* catálogo — grade de fichas, cantos retos, linhas finas */
 .catalogo {
   padding: 48px 5vw 72px;
 }
@@ -66,7 +123,7 @@ body {
 
 .movie-grid img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 5/4;
   object-fit: cover;
   display: block;
   filter: grayscale(35%);
@@ -91,6 +148,12 @@ body {
   color: var(--paper-dim);
   margin: 0 12px 10px;
 }
-.busca button{
-  font-size: 0.1rem;
+
+/* responsivo */
+@media (max-width: 600px) {
+  .header,
+  .catalogo {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
 }
